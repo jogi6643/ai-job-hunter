@@ -1,0 +1,26 @@
+{
+  "name": "ai-job-hunter-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first AI Job Hunter Agent with Next.js, Express, FastAPI, LangGraph, PostgreSQL (pgvector), Redis, Gemini, and Ollama.",
+  "scripts": {
+    "verify:env": "bash scripts/verify-env.sh",
+    "db:up": "docker compose -f infra/docker-compose.yml --env-file .env up -d",
+    "db:down": "docker compose -f infra/docker-compose.yml --env-file .env down",
+    "db:logs": "docker compose -f infra/docker-compose.yml --env-file .env logs -f",
+    "db:migrate": "bash scripts/db-migrate.sh",
+    "api:dev": "npm --prefix apps/api run dev",
+    "api:build": "npm --prefix apps/api run build",
+    "api:test": "npm --prefix apps/api run test",
+    "web:dev": "npm --prefix apps/web run dev",
+    "web:build": "npm --prefix apps/web run build",
+    "web:typecheck": "npm --prefix apps/web run typecheck",
+    "ai:dev": "apps/ai-service/.venv/bin/uvicorn app.main:app --app-dir apps/ai-service --host 0.0.0.0 --port ${AI_SERVICE_PORT:-8000} --reload",
+    "ai:test": "apps/ai-service/.venv/bin/pytest -c apps/ai-service/pytest.ini apps/ai-service/tests",
+    "db:backup": "bash scripts/db-backup.sh",
+    "test:all": "npm run api:build && npm run api:test && npm run ai:test && npm run web:typecheck"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

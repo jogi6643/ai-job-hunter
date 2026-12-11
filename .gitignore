@@ -1,0 +1,42 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Next.js / Build outputs
+apps/web/.next/
+apps/web/out/
+apps/api/dist/
+dist/
+build/
+
+# Private local resume & artifact storage (never commit personal documents)
+storage/resumes/*
+!storage/resumes/.gitkeep
+**/storage/resumes/*
+!**/storage/resumes/.gitkeep
+
+# Logs & OS files
+logs/
+backups/
+*.log
+.DS_Store
+Thumbs.db
+
+# Docker volumes (if mapped locally)
+.pgdata/
+.redisdata/
